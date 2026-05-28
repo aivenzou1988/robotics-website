@@ -1,0 +1,201 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const allNews = await getCollection('news');
+const sortedNews = allNews.sort((a, b) => {
+  const dateA = new Date(a.data.date);
+  const dateB = new Date(b.data.date);
+  return dateB.getTime() - dateA.getTime();
+});
+
+const categoryColors: Record<string, string> = {
+  '产品发布': 'bg-purple-500/20 text-purple-400',
+  '政策解读': 'bg-red-500/20 text-red-400',
+  '融资并购': 'bg-green-500/20 text-green-400',
+  '技术突破': 'bg-blue-500/20 text-blue-400',
+  '行业活动': 'bg-orange-500/20 text-orange-400',
+  'AI': 'bg-cyan-500/20 text-cyan-400',
+  'ROS': 'bg-emerald-500/20 text-emerald-400',
+};
+
+const categories = ['全部', ...new Set(sortedNews.map(n => n.data.category))];
+const tags = [...new Set(sortedNews.map(n => n.data.tag))];
+---
+
+<Layout title="行业动态 - RoboticsHub">
+  <Navbar />
+  
+  <main class="pt-16">
+    <!-- Header -->
+    <section class="py-16 bg-dark-800/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-4xl font-bold text-white mb-4">行业动态</h1>
+        <p class="text-gray-400 text-lg max-w-2xl">
+          自动聚合国内外机器人行业最新资讯，每日更新
+        </p>
+        
+        <!-- Stats -->
+        <div class="flex gap-6 mt-8">
+          <div class="flex items-center gap-2 text-sm text-gray-400">
+            <span class="text-accent-cyan font-bold text-lg" id="news-count">{sortedNews.length}</span>
+            <span>篇资讯</span>
+          </div>
+          <div class="flex items-center gap-2 text-sm text-gray-400">
+            <span class="text-accent-cyan font-bold text-lg">{categories.length - 1}</span>
+            <span>个分类</span>
+          </div>
+          <div class="flex items-center gap-2 text-sm text-gray-400">
+            <span class="text-accent-cyan font-bold text-lg">{tags.length}</span>
+            <span>个标签</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <section class="py-4 border-b border-dark-600/30 sticky top-16 bg-dark-900/95 backdrop-blur-lg z-40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-3 overflow-x-auto" id="category-filters">
+          <span class="text-sm text-gray-500 whitespace-nowrap">筛选：</span>
+          {categories.map((cat, idx) => (
+            <button 
+              class={`filter-btn px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${idx === 0 ? 'bg-accent-cyan/20 text-accent-cyan' : 'text-gray-400 hover:text-white hover:bg-dark-700'}`}
+              data-category={cat}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- News Grid -->
+    <section class="py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="news-grid">
+          {sortedNews.map((item, idx) => (
+            <article 
+              class="news-card glass-card p-6 hover-lift group cursor-pointer" 
+              data-category={item.data.category}
+              data-index={idx}
+            >
+              <div class="flex items-center gap-2 mb-3">
+                <span class={`px-2 py-1 rounded-md text-xs font-medium ${categoryColors[item.data.category] || 'bg-gray-500/20 text-gray-400'}`}>
+                  {item.data.category}
+                </span>
+                <span class={`px-2 py-1 rounded-md text-xs font-medium ${item.data.tag === '国内' ? 'bg-red-500/20 text-red-400' : 'bg-blue-500/20 text-blue-400'}`}>
+                  {item.data.tag}
+                </span>
+                {item.data.auto && (
+                  <span class="ml-auto flex items-center gap-1 text-xs text-gray-500" title="自动聚合">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    自动
+                  </span>
+                )}
+              </div>
+
+              <h3 class="text-lg font-semibold text-white mb-2 group-hover:text-accent-cyan transition-colors line-clamp-2">
+                {item.data.title}
+              </h3>
+
+              <p class="text-gray-400 text-sm line-clamp-3 mb-4">
+                {item.body?.slice(0, 150)}...
+              </p>
+
+              <div class="flex items-center justify-between text-xs text-gray-500">
+                <span>{item.data.source}</span>
+                <span>{item.data.date}</span>
+              </div>
+
+              <a 
+                href={item.data.link} 
+                target="_blank" 
+                rel="noopener"
+                class="mt-4 flex items-center gap-1 text-accent-cyan text-sm hover:text-accent-blue transition-colors"
+              >
+                阅读原文
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+              </a>
+            </article>
+          ))}
+        </div>
+        
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-20">
+          <svg class="w-16 h-16 mx-auto text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+          </svg>
+          <p class="text-gray-500 text-lg">该分类下暂无资讯</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+
+  <script>
+    // Client-side filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const newsCards = document.querySelectorAll('.news-card');
+    const emptyState = document.getElementById('empty-state');
+    const newsCount = document.getElementById('news-count');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const category = btn.dataset.category;
+        
+        // Update active button style
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-accent-cyan/20', 'text-accent-cyan');
+          b.classList.add('text-gray-400', 'hover:text-white', 'hover:bg-dark-700');
+        });
+        btn.classList.remove('text-gray-400', 'hover:text-white', 'hover:bg-dark-700');
+        btn.classList.add('bg-accent-cyan/20', 'text-accent-cyan');
+        
+        // Filter cards
+        let visibleCount = 0;
+        newsCards.forEach(card => {
+          const cardCategory = card.dataset.category;
+          if (category === '全部' || cardCategory === category) {
+            card.classList.remove('hidden');
+            // Stagger animation
+            card.style.animation = `fadeInUp 0.4s ease ${visibleCount * 0.05}s both`;
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+        
+        // Update count
+        if (newsCount) newsCount.textContent = String(visibleCount);
+        
+        // Show/hide empty state
+        if (visibleCount === 0) {
+          emptyState?.classList.remove('hidden');
+        } else {
+          emptyState?.classList.add('hidden');
+        }
+      });
+    });
+  </script>
+
+  <style>
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</Layout>

@@ -1,0 +1,119 @@
+---
+const articles = [
+  {
+    id: 1,
+    title: '从零开始学习 ROS 2：完整入门指南',
+    excerpt: 'ROS 2 是机器人开发的事实标准。本文从安装到第一个节点，手把手带你入门。',
+    category: 'ROS',
+    readTime: '15 分钟',
+    date: '2024-04-12',
+    featured: true,
+  },
+  {
+    id: 2,
+    title: '人形机器人产业链深度解析',
+    excerpt: '从上游核心零部件到下游应用场景，全面梳理人形机器人产业格局。',
+    category: '市场分析',
+    readTime: '20 分钟',
+    date: '2024-04-08',
+    featured: false,
+  },
+  {
+    id: 3,
+    title: '强化学习在机器人控制中的应用',
+    excerpt: '从仿真到现实：如何使用 RL 训练机器人完成复杂运动任务。',
+    category: '强化学习',
+    readTime: '12 分钟',
+    date: '2024-04-05',
+    featured: false,
+  },
+  {
+    id: 4,
+    title: '2024 机器人行业投融资报告',
+    excerpt: 'Q1 融资超 50 亿美元，人形机器人和具身智能成为最热赛道。',
+    category: '投融资',
+    readTime: '10 分钟',
+    date: '2024-04-01',
+    featured: false,
+  },
+];
+
+const featured = articles.find(a => a.featured);
+const others = articles.filter(a => !a.featured);
+---
+
+<section class="py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="flex items-end justify-between mb-10">
+      <div>
+        <h2 class="text-3xl font-bold text-white mb-2">精选文章</h2>
+        <p class="text-gray-400">深度内容，助你系统学习</p>
+      </div>
+      <a href="/learning" class="hidden sm:flex items-center gap-1 text-accent-cyan hover:text-accent-blue transition-colors">
+        全部文章
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+      <!-- Featured Article -->
+      {featured && (
+        <a href={`/article/${featured.id}`} class="group relative glass-card overflow-hidden hover-lift lg:row-span-2">
+          <div class="absolute inset-0 bg-gradient-to-br from-accent-cyan/20 to-accent-blue/20 opacity-0 group-hover:opacity-100 transition-opacity"/>
+          <div class="relative p-8 h-full flex flex-col">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-accent-cyan/20 text-accent-cyan text-sm font-medium">
+                精选
+              </span>
+              <span class="text-gray-400 text-sm">{featured.category}</span>
+            </div>
+            <h3 class="text-2xl lg:text-3xl font-bold text-white mb-4 group-hover:text-accent-cyan transition-colors">
+              {featured.title}
+            </h3>
+            <p class="text-gray-400 text-lg leading-relaxed mb-6 flex-grow">
+              {featured.excerpt}
+            </p>
+            <div class="flex items-center gap-4 text-sm text-gray-500">
+              <span class="flex items-center gap-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                {featured.readTime}
+              </span>
+              <span>{featured.date}</span>
+            </div>
+          </div>
+        </a>
+      )}
+
+      <!-- Other Articles -->
+      <div class="flex flex-col gap-6">
+        {others.map(article => (
+          <a href={`/article/${article.id}`} class="group glass-card p-6 hover-lift">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-sm text-accent-blue font-medium">{article.category}</span>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2 group-hover:text-accent-cyan transition-colors">
+              {article.title}
+            </h3>
+            <p class="text-gray-400 text-sm line-clamp-2 mb-4">
+              {article.excerpt}
+            </p>
+            <div class="flex items-center gap-4 text-xs text-gray-500">
+              <span class="flex items-center gap-1">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                {article.readTime}
+              </span>
+              <span>{article.date}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

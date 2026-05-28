@@ -1,0 +1,156 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const learningPaths = [
+  {
+    title: '机器人学基础',
+    desc: '从运动学、动力学到控制理论，系统掌握机器人核心数学与物理基础。',
+    level: '入门',
+    levelColor: 'bg-green-500/20 text-green-400',
+    lessons: 12,
+    hours: 24,
+    tags: ['运动学', '动力学', '控制理论'],
+  },
+  {
+    title: 'ROS 2 实战',
+    desc: '从节点通信到导航堆栈，手把手搭建完整的机器人软件系统。',
+    level: '中级',
+    levelColor: 'bg-blue-500/20 text-blue-400',
+    lessons: 18,
+    hours: 36,
+    tags: ['ROS 2', '导航', 'SLAM'],
+  },
+  {
+    title: '具身智能与强化学习',
+    desc: '将 AI 大模型与机器人结合，探索端到端的智能决策与动作生成。',
+    level: '进阶',
+    levelColor: 'bg-purple-500/20 text-purple-400',
+    lessons: 15,
+    hours: 30,
+    tags: ['RL', 'VLA', 'Sim2Real'],
+  },
+  {
+    title: '人形机器人开发',
+    desc: '双足行走、全身控制、灵巧操作——人形机器人的关键技术栈。',
+    level: '进阶',
+    levelColor: 'bg-purple-500/20 text-purple-400',
+    lessons: 10,
+    hours: 20,
+    tags: ['双足', '全身控制', '灵巧手'],
+  },
+  {
+    title: '机器人视觉感知',
+    desc: '3D 重建、目标检测、语义分割，让机器人"看懂"世界。',
+    level: '中级',
+    levelColor: 'bg-blue-500/20 text-blue-400',
+    lessons: 14,
+    hours: 28,
+    tags: ['CV', '点云', 'NeRF'],
+  },
+  {
+    title: '嵌入式与硬件',
+    desc: '从 MCU 到 FPGA，掌握机器人底层硬件设计与实时系统。',
+    level: '入门',
+    levelColor: 'bg-green-500/20 text-green-400',
+    lessons: 10,
+    hours: 20,
+    tags: ['STM32', 'RTOS', 'CAN'],
+  },
+];
+
+const recentNotes = [
+  { title: 'ROS 2 Jazzy 安装与配置避坑指南', date: '2024-05-20', tag: 'ROS' },
+  { title: 'Mujoco 仿真环境搭建笔记', date: '2024-05-18', tag: '仿真' },
+  { title: 'Diffusion Policy 论文精读', date: '2024-05-15', tag: 'AI' },
+  { title: 'Unitree Go2 二次开发入门', date: '2024-05-12', tag: '四足' },
+  { title: 'Isaac Sim 与真实机器人数据对齐', date: '2024-05-10', tag: 'Sim2Real' },
+];
+---
+
+<Layout title="学习笔记 - RoboticsHub">
+  <Navbar />
+  
+  <main class="pt-16">
+    <!-- Header -->
+    <section class="py-16 bg-dark-800/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-4xl font-bold text-white mb-4">学习笔记</h1>
+        <p class="text-gray-400 text-lg max-w-2xl">
+          系统化的机器人学习路径，从入门到进阶，记录每一步成长
+        </p>
+        
+        <div class="flex gap-6 mt-8">
+          <div class="flex items-center gap-2 text-sm text-gray-400">
+            <span class="text-accent-cyan font-bold text-lg">{learningPaths.length}</span>
+            <span>条学习路径</span>
+          </div>
+          <div class="flex items-center gap-2 text-sm text-gray-400">
+            <span class="text-accent-cyan font-bold text-lg">79</span>
+            <span>节课</span>
+          </div>
+          <div class="flex items-center gap-2 text-sm text-gray-400">
+            <span class="text-accent-cyan font-bold text-lg">158</span>
+            <span>小时</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning Paths -->
+    <section class="py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl font-bold text-white mb-8">学习路径</h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {learningPaths.map(path => (
+            <article class="glass-card p-6 hover-lift group cursor-pointer">
+              <div class="flex items-center justify-between mb-4">
+                <span class={`px-2 py-1 rounded-md text-xs font-medium ${path.levelColor}`}>
+                  {path.level}
+                </span>
+                <span class="text-xs text-gray-500">{path.lessons} 课 · {path.hours}h</span>
+              </div>
+              
+              <h3 class="text-lg font-semibold text-white mb-2 group-hover:text-accent-cyan transition-colors">
+                {path.title}
+              </h3>
+              
+              <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                {path.desc}
+              </p>
+              
+              <div class="flex flex-wrap gap-2">
+                {path.tags.map(tag => (
+                  <span class="px-2 py-0.5 rounded bg-dark-700 text-xs text-gray-400">{tag}</span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Notes -->
+    <section class="py-12 bg-dark-800/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl font-bold text-white mb-8">最近更新</h2>
+        
+        <div class="space-y-4">
+          {recentNotes.map(note => (
+            <div class="glass-card p-4 flex items-center justify-between hover:bg-dark-700/50 transition-colors cursor-pointer group">
+              <div class="flex items-center gap-4">
+                <span class="px-2 py-1 rounded bg-dark-700 text-xs text-gray-400">{note.tag}</span>
+                <h3 class="text-white group-hover:text-accent-cyan transition-colors">{note.title}</h3>
+              </div>
+              <span class="text-xs text-gray-500">{note.date}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</Layout>

@@ -1,0 +1,68 @@
+---
+const stats = [
+  { value: '200+', label: '学习笔记' },
+  { value: '50+', label: '行业洞察' },
+  { value: '1000+', label: '动态追踪' },
+  { value: '30+', label: '活动覆盖' },
+];
+---
+
+<section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+  <!-- Background Elements -->
+  <div class="absolute inset-0 bg-dark-900">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(6,182,212,0.15),transparent_50%)]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(59,130,246,0.1),transparent_50%)]"></div>
+    <!-- Grid Pattern -->
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:60px 60px"></div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-cyan/10 border border-accent-cyan/20 text-accent-cyan text-sm mb-8">
+      <span class="w-2 h-2 rounded-full bg-accent-cyan animate-pulse"></span>
+      专注于机器人技术与AI自动化
+    </div>
+
+    <!-- Title -->
+    <h1 class="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight mb-6">
+      <span class="block text-white">探索机器人的</span>
+      <span class="block gradient-text mt-2">无限可能</span>
+    </h1>
+
+    <!-- Description -->
+    <p class="max-w-2xl mx-auto text-lg sm:text-xl text-gray-400 mb-10 leading-relaxed">
+      记录学习历程，洞察行业趋势，连接技术社区。<br class="hidden sm:block">
+      从ROS到强化学习，从仿真到实体，与你一起成长。
+    </p>
+
+    <!-- CTA Buttons -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+      <a href="/learning" class="group px-8 py-4 rounded-xl bg-gradient-to-r from-accent-cyan to-accent-blue text-white font-semibold hover:opacity-90 transition-all hover:scale-105">
+        开始学习
+        <svg class="inline-block w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+      <a href="/insights" class="px-8 py-4 rounded-xl bg-dark-800 border border-dark-600 text-gray-300 font-semibold hover:bg-dark-700 hover:text-white transition-all">
+        行业洞察
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-8 max-w-3xl mx-auto">
+      {stats.map(stat => (
+        <div class="glass-card p-4 sm:p-6 hover-lift">
+          <div class="text-2xl sm:text-3xl font-bold gradient-text">{stat.value}</div>
+          <div class="text-sm text-gray-400 mt-1">{stat.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+    <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+    </svg>
+  </div>
+</section>

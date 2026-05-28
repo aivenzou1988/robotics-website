@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import NewsSection from '../components/NewsSection.astro';
+import FeaturedArticles from '../components/FeaturedArticles.astro';
+import EventsPreview from '../components/EventsPreview.astro';
+import Subscribe from '../components/Subscribe.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const allNews = await getCollection('news');
+const sortedNews = allNews.sort((a, b) => {
+  const dateA = new Date(a.data.date);
+  const dateB = new Date(b.data.date);
+  return dateB.getTime() - dateA.getTime();
+});
+---
+
+<Layout title="RoboticsHub - 机器人行业专业内容平台">
+  <Navbar />
+  
+  <main class="pt-16">
+    <Hero />
+    <NewsSection newsItems={sortedNews} />
+    <FeaturedArticles />
+    <EventsPreview />
+    <Subscribe />
+  </main>
+  
+  <Footer />
+</Layout>

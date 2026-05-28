@@ -1,0 +1,141 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const insights = [
+  {
+    title: '2024 人形机器人产业格局：从实验室到工厂',
+    summary: 'Figure、Agility、特斯拉 Optimus 纷纷落地工厂场景，人形机器人正从炫技走向实用。本文梳理各家的技术路线、商业化进展与核心瓶颈。',
+    category: '产业分析',
+    date: '2024-05-22',
+    readTime: '12 分钟',
+    featured: true,
+  },
+  {
+    title: '为什么中国机器人创业公司在海外更受欢迎？',
+    summary: '从宇树到银河通用，中国机器人公司正在成为全球资本的宠儿。供应链优势、工程师红利与应用场景丰富是三大核心驱动力。',
+    category: '市场观察',
+    date: '2024-05-18',
+    readTime: '8 分钟',
+    featured: false,
+  },
+  {
+    title: '具身智能的"GPT 时刻"还有多远？',
+    summary: 'VLA 模型、世界模型、Sim2Real——具身智能的技术栈正在快速收敛，但距离真正的通用机器人大脑仍有差距。',
+    category: '技术趋势',
+    date: '2024-05-15',
+    readTime: '10 分钟',
+    featured: false,
+  },
+  {
+    title: '协作机器人价格战：谁能在红海中活下来？',
+    summary: 'UR、越疆、遨博、节卡——协作机器人市场已进入白热化竞争阶段。差异化定位与出海策略成为生存关键。',
+    category: '产业分析',
+    date: '2024-05-10',
+    readTime: '9 分钟',
+    featured: false,
+  },
+  {
+    title: '自动驾驶寒冬，机器人春天？',
+    summary: 'L4 自动驾驶融资遇冷，但底层技术（感知、规划、控制）正在向机器人领域大规模迁移，人才与资本的双重流动。',
+    category: '市场观察',
+    date: '2024-05-08',
+    readTime: '7 分钟',
+    featured: false,
+  },
+  {
+    title: '从波士顿动力到现代汽车：人形机器人的商业化困局',
+    summary: 'Atlas 电动化、Spot 规模化——波士顿动力被现代收购后的战略转型，以及人形机器人商业化的真实挑战。',
+    category: '深度报道',
+    date: '2024-05-05',
+    readTime: '15 分钟',
+    featured: false,
+  },
+];
+
+const categoryColors: Record<string, string> = {
+  '产业分析': 'bg-purple-500/20 text-purple-400',
+  '市场观察': 'bg-green-500/20 text-green-400',
+  '技术趋势': 'bg-blue-500/20 text-blue-400',
+  '深度报道': 'bg-orange-500/20 text-orange-400',
+};
+---
+
+<Layout title="行业洞察 - RoboticsHub">
+  <Navbar />
+  
+  <main class="pt-16">
+    <!-- Header -->
+    <section class="py-16 bg-dark-800/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-4xl font-bold text-white mb-4">行业洞察</h1>
+        <p class="text-gray-400 text-lg max-w-2xl">
+          深度分析机器人产业趋势、技术路线与商业逻辑
+        </p>
+      </div>
+    </section>
+
+    <!-- Featured Article -->
+    {insights.filter(i => i.featured).map(featured => (
+      <section class="py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="glass-card p-8 hover-lift cursor-pointer group">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="px-2 py-1 rounded-md text-xs font-medium bg-accent-cyan/20 text-accent-cyan">精选</span>
+              <span class={`px-2 py-1 rounded-md text-xs font-medium ${categoryColors[featured.category]}`}>
+                {featured.category}
+              </span>
+            </div>
+            <h2 class="text-2xl font-bold text-white mb-3 group-hover:text-accent-cyan transition-colors">
+              {featured.title}
+            </h2>
+            <p class="text-gray-400 mb-4 max-w-3xl">
+              {featured.summary}
+            </p>
+            <div class="flex items-center gap-4 text-sm text-gray-500">
+              <span>{featured.date}</span>
+              <span>·</span>
+              <span>{featured.readTime}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <!-- Insights Grid -->
+    <section class="py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-xl font-bold text-white mb-6">全部洞察</h2>
+        
+        <div class="grid md:grid-cols-2 gap-6">
+          {insights.filter(i => !i.featured).map(item => (
+            <article class="glass-card p-6 hover-lift group cursor-pointer">
+              <div class="flex items-center gap-2 mb-3">
+                <span class={`px-2 py-1 rounded-md text-xs font-medium ${categoryColors[item.category] || 'bg-gray-500/20 text-gray-400'}`}>
+                  {item.category}
+                </span>
+              </div>
+              
+              <h3 class="text-lg font-semibold text-white mb-2 group-hover:text-accent-cyan transition-colors">
+                {item.title}
+              </h3>
+              
+              <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                {item.summary}
+              </p>
+              
+              <div class="flex items-center gap-4 text-xs text-gray-500">
+                <span>{item.date}</span>
+                <span>·</span>
+                <span>{item.readTime}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</Layout>

@@ -1,0 +1,130 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const resourceCategories = [
+  {
+    title: '开源项目',
+    icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4',
+    items: [
+      { name: 'ROS 2', desc: '机器人操作系统', link: 'https://ros.org' },
+      { name: 'Isaac Sim', desc: 'NVIDIA 机器人仿真平台', link: 'https://developer.nvidia.com/isaac-sim' },
+      { name: 'Mujoco', desc: '物理引擎与强化学习', link: 'https://mujoco.org' },
+      { name: 'Orocos', desc: '实时控制组件框架', link: 'https://www.orocos.org' },
+      { name: 'MoveIt', desc: '运动规划框架', link: 'https://moveit.ros.org' },
+      { name: 'Gazebo', desc: '3D 机器人仿真器', link: 'https://gazebosim.org' },
+    ],
+  },
+  {
+    title: '数据集',
+    icon: 'M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4',
+    items: [
+      { name: 'Open X-Embodiment', desc: '多机器人跨具身数据集', link: 'https://robotics-transformer-x.github.io' },
+      { name: 'RH20T', desc: '机器人操作数据集', link: '#' },
+      { name: 'Something-Something', desc: '视频动作识别数据集', link: '#' },
+      { name: 'AIST++', desc: '舞蹈动作数据集', link: '#' },
+    ],
+  },
+  {
+    title: '学习资源',
+    icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
+    items: [
+      { name: 'Modern Robotics', desc: 'Kevin Lynch 经典教材', link: '#' },
+      { name: 'CS285', desc: 'Berkeley 深度强化学习', link: '#' },
+      { name: 'Robotics: AI Techniques', desc: 'Udacity 纳米学位', link: '#' },
+      { name: 'Fast.ai', desc: '实用深度学习课程', link: '#' },
+    ],
+  },
+  {
+    title: '硬件平台',
+    icon: 'M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z',
+    items: [
+      { name: 'Unitree Go2', desc: '四足机器人开发平台', link: '#' },
+      { name: 'TurtleBot 4', desc: 'ROS 2 官方教育机器人', link: '#' },
+      { name: 'Jetson Orin', desc: '边缘 AI 计算平台', link: '#' },
+      { name: 'Raspberry Pi 5', desc: '低成本嵌入式开发板', link: '#' },
+      { name: 'Intel RealSense', desc: '深度相机系列', link: '#' },
+    ],
+  },
+  {
+    title: '社区与论坛',
+    icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z',
+    items: [
+      { name: 'ROS Discourse', desc: 'ROS 官方论坛', link: '#' },
+      { name: 'Reddit r/robotics', desc: 'Reddit 机器人社区', link: '#' },
+      { name: '知乎机器人话题', desc: '中文机器人讨论区', link: '#' },
+      { name: '机器之心', desc: '中文 AI/机器人媒体', link: '#' },
+    ],
+  },
+  {
+    title: '求职与招聘',
+    icon: 'M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
+    items: [
+      { name: '机器人招聘网', desc: '垂直领域招聘平台', link: '#' },
+      { name: 'LinkedIn 机器人职位', desc: '全球机器人岗位', link: '#' },
+      { name: 'BOSS 直聘', desc: '国内机器人岗位', link: '#' },
+      { name: '猎聘', desc: '中高端机器人人才', link: '#' },
+    ],
+  },
+];
+---
+
+<Layout title="资源库 - RoboticsHub">
+  <Navbar />
+  
+  <main class="pt-16">
+    <!-- Header -->
+    <section class="py-16 bg-dark-800/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-4xl font-bold text-white mb-4">资源库</h1>
+        <p class="text-gray-400 text-lg max-w-2xl">
+          精选机器人开发工具、数据集、学习资料与社区资源
+        </p>
+      </div>
+    </section>
+
+    <!-- Resources Grid -->
+    <section class="py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {resourceCategories.map(cat => (
+            <div class="glass-card p-6">
+              <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-lg bg-accent-cyan/10 flex items-center justify-center">
+                  <svg class="w-5 h-5 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={cat.icon}/>
+                  </svg>
+                </div>
+                <h2 class="text-lg font-bold text-white">{cat.title}</h2>
+              </div>
+              
+              <div class="space-y-3">
+                {cat.items.map(item => (
+                  <a 
+                    href={item.link} 
+                    target="_blank" 
+                    rel="noopener"
+                    class="block p-3 rounded-lg bg-dark-700/50 hover:bg-dark-700 transition-colors group"
+                  >
+                    <div class="flex items-center justify-between">
+                      <span class="text-white text-sm font-medium group-hover:text-accent-cyan transition-colors">
+                        {item.name}
+                      </span>
+                      <svg class="w-4 h-4 text-gray-500 group-hover:text-accent-cyan transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                      </svg>
+                    </div>
+                    <p class="text-gray-500 text-xs mt-1">{item.desc}</p>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</Layout>

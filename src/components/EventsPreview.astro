@@ -1,0 +1,101 @@
+---
+const events = [
+  {
+    id: 1,
+    title: '2024 中国机器人产业发展大会',
+    date: '2024-05-15',
+    location: '北京',
+    type: '行业论坛',
+  },
+  {
+    id: 2,
+    title: 'ROSCon China 2024',
+    date: '2024-06-20',
+    location: '上海',
+    type: '技术会议',
+  },
+  {
+    id: 3,
+    title: '具身智能前沿技术沙龙',
+    date: '2024-05-08',
+    location: '线上',
+    type: '线上研讨',
+  },
+];
+
+const typeColors: Record<string, string> = {
+  '行业论坛': 'bg-purple-500/20 text-purple-400',
+  '技术会议': 'bg-blue-500/20 text-blue-400',
+  '线上研讨': 'bg-green-500/20 text-green-400',
+};
+
+function formatDate(dateStr: string) {
+  const date = new Date(dateStr);
+  return {
+    month: date.toLocaleString('zh-CN', { month: 'short' }),
+    day: date.getDate().toString().padStart(2, '0'),
+  };
+}
+---
+
+<section class="py-20 bg-dark-800/50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="flex items-end justify-between mb-10">
+      <div>
+        <h2 class="text-3xl font-bold text-white mb-2">即将举行的活动</h2>
+        <p class="text-gray-400">行业论坛、技术沙龙、学术会议</p>
+      </div>
+      <a href="/events" class="hidden sm:flex items-center gap-1 text-accent-cyan hover:text-accent-blue transition-colors">
+        查看日历
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Events List -->
+    <div class="space-y-4">
+      {events.map(event => {
+        const date = formatDate(event.date);
+        return (
+          <a href={`/event/${event.id}`} class="group flex items-center gap-6 glass-card p-4 sm:p-6 hover-lift">
+            <!-- Date -->
+            <div class="flex-shrink-0 w-16 sm:w-20 text-center">
+              <div class="text-xs text-gray-500 uppercase">{date.month}</div>
+              <div class="text-2xl sm:text-3xl font-bold gradient-text">{date.day}</div>
+            </div>
+
+            <!-- Content -->
+            <div class="flex-grow min-w-0">
+              <div class="flex items-center gap-2 mb-1">
+                <span class={`px-2 py-0.5 rounded text-xs font-medium ${typeColors[event.type] || 'bg-gray-500/20 text-gray-400'}`}>
+                  {event.type}
+                </span>
+              </div>
+              <h3 class="text-lg font-semibold text-white group-hover:text-accent-cyan transition-colors truncate">
+                {event.title}
+              </h3>
+              <div class="flex items-center gap-4 mt-1 text-sm text-gray-500">
+                <span class="flex items-center gap-1">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                  {event.location}
+                </span>
+              </div>
+            </div>
+
+            <!-- Arrow -->
+            <div class="flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
+              <svg class="w-6 h-6 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</section>
