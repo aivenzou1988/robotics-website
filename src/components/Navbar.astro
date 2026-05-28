@@ -1,11 +1,13 @@
 ---
+import { getBaseUrl } from '../utils/baseUrl';
+
 const navItems = [
-  { label: '首页', href: '/' },
-  { label: '学习笔记', href: '/learning' },
-  { label: '行业洞察', href: '/insights' },
-  { label: '行业动态', href: '/news' },
-  { label: '活动日历', href: '/events' },
-  { label: '资源库', href: '/resources' },
+  { label: '首页', href: getBaseUrl('/') },
+  { label: '学习笔记', href: getBaseUrl('/learning') },
+  { label: '行业洞察', href: getBaseUrl('/insights') },
+  { label: '行业动态', href: getBaseUrl('/news') },
+  { label: '活动日历', href: getBaseUrl('/events') },
+  { label: '资源库', href: getBaseUrl('/resources') },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -15,7 +17,7 @@ const currentPath = Astro.url.pathname;
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
       <!-- Logo -->
-      <a href="/" class="flex items-center gap-2 group">
+      <a href={getBaseUrl('/')} class="flex items-center gap-2 group">
         <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-accent-cyan to-accent-blue flex items-center justify-center">
           <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
@@ -42,13 +44,13 @@ const currentPath = Astro.url.pathname;
 
       <!-- Right Actions -->
       <div class="flex items-center gap-3">
-        <button class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-dark-700 transition-colors">
+        <a href={getBaseUrl('/search')} class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-dark-700 transition-colors" title="搜索">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
           </svg>
-        </button>
+        </a>
         <a
-          href="/subscribe"
+          href={getBaseUrl('/subscribe')}
           class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-r from-accent-cyan to-accent-blue text-white text-sm font-medium hover:opacity-90 transition-opacity"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

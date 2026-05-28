@@ -1,0 +1,238 @@
+---
+import { getBaseUrl } from '../utils/baseUrl';
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const allNews = await getCollection('news');
+const sortedNews = allNews.sort((a, b) => {
+  const da = new Date(a.data.date).getTime();
+  const db = new Date(b.data.date).getTime();
+  return db - da;
+});
+
+const searchData = sortedNews.map(item => ({
+  title: item.data.title,
+  category: item.data.category,
+  tag: item.data.tag,
+  date: item.data.date,
+  source: item.data.source,
+  link: item.data.link,
+  excerpt: item.body?.slice(0, 200) || '',
+  slug: item.slug,
+}));
+
+const categoryColors: Record<string, string> = {
+  'AI': 'from-purple-500 to-pink-500',
+  'ROS': 'from-orange-500 to-amber-500',
+  'Industry': 'from-blue-500 to-cyan-500',
+  'Research': 'from-emerald-500 to-teal-500',
+  'Product': 'from-rose-500 to-red-500',
+};
+---
+
+<Layout title="搜索 - RoboticsHub">
+  <Navbar />
+
+  <main class="pt-16">
+    <!-- Hero Search -->
+    <section class="py-16 bg-dark-800/50">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">
+          <span class="gradient-text">搜索内容</span>
+        </h1>
+        <p class="text-gray-400 text-lg mb-8">
+          在 {allNews.length} 篇文章中搜索你感兴趣的内容
+        </p>
+
+        <!-- Search Input -->
+        <div class="relative max-w-xl mx-auto">
+          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="输入关键词搜索..."
+            class="w-full pl-12 pr-4 py-4 rounded-xl bg-dark-700 border border-dark-600 text-white placeholder-gray-500 focus:outline-none focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan transition-all text-lg"
+            autocomplete="off"
+          />
+          <div class="absolute inset-y-0 right-0 pr-4 flex items-center">
+            <kbd class="hidden sm:inline-block px-2 py-1 text-xs text-gray-500 bg-dark-800 rounded border border-dark-600">Ctrl K</kbd>
+          </div>
+        </div>
+
+        <!-- Quick Filters -->
+        <div class="flex flex-wrap justify-center gap-2 mt-6" id="filter-tags">
+          <button class="filter-btn px-3 py-1.5 rounded-full text-sm bg-accent-cyan/10 text-accent-cyan border border-accent-cyan/20 hover:bg-accent-cyan/20 transition-colors active" data-category="all">
+            全部
+          </button>
+          {['AI', 'ROS', 'Industry', 'Research', 'Product'].map(cat => (
+            <button class="filter-btn px-3 py-1.5 rounded-full text-sm bg-dark-700 text-gray-400 border border-dark-600 hover:border-gray-500 transition-colors" data-category={cat}>
+              {cat === 'AI' ? '人工智能' : cat === 'ROS' ? 'ROS生态' : cat === 'Industry' ? '行业动态' : cat === 'Research' ? '学术研究' : '产品发布'}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="py-8">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between mb-6">
+          <p class="text-gray-400 text-sm" id="result-count">显示全部 {allNews.length} 篇文章</p>
+        </div>
+
+        <div id="search-results" class="space-y-4">
+          {sortedNews.map(item => (
+            <article
+              class="search-result glass-card rounded-xl p-5 hover-lift transition-all duration-300"
+              data-title={item.data.title}
+              data-category={item.data.category}
+              data-tag={item.data.tag}
+              data-excerpt={item.body?.slice(0, 200) || ''}
+            >
+              <div class="flex items-start gap-4">
+                <div class={`w-10 h-10 rounded-lg bg-gradient-to-br ${categoryColors[item.data.category] || 'from-gray-500 to-gray-600'} flex items-center justify-center flex-shrink-0`}>
+                  <span class="text-white text-xs font-bold">{item.data.category.slice(0, 2)}</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-dark-700 text-gray-400 border border-dark-600">
+                      {item.data.category}
+                    </span>
+                    <span class="text-xs text-gray-500">{item.data.date}</span>
+                  </div>
+                  <h3 class="text-lg font-semibold text-white mb-1 truncate">
+                    <a href={getBaseUrl(`/news/${item.slug}`)} class="hover:text-accent-cyan transition-colors">
+                      {item.data.title}
+                    </a>
+                  </h3>
+                  <p class="text-gray-400 text-sm line-clamp-2">{item.body?.slice(0, 200) || ''}</p>
+                  <div class="flex items-center gap-3 mt-2">
+                    <span class="text-xs text-gray-500">来源: {item.data.source}</span>
+                    {item.data.tag && (
+                      <span class="text-xs px-2 py-0.5 rounded bg-dark-700 text-accent-cyan">{item.data.tag}</span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <!-- No Results -->
+        <div id="no-results" class="hidden text-center py-16">
+          <div class="w-16 h-16 rounded-full bg-dark-700 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-medium text-gray-300 mb-2">未找到相关内容</h3>
+          <p class="text-gray-500">尝试使用其他关键词或清除筛选条件</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script>
+    // Client-side search with Fuse.js
+    declare const Fuse: any;
+
+    let fuse: any;
+    let allResults: HTMLElement[] = [];
+
+    function initSearch() {
+      const resultsContainer = document.getElementById('search-results');
+      const resultCount = document.getElementById('result-count');
+      const noResults = document.getElementById('no-results');
+      const searchInput = document.getElementById('search-input') as HTMLInputElement;
+
+      if (!resultsContainer) return;
+
+      allResults = Array.from(resultsContainer.querySelectorAll('.search-result')) as HTMLElement[];
+
+      // Build search index
+      const docs = allResults.map(el => ({
+        el,
+        title: el.dataset.title || '',
+        category: el.dataset.category || '',
+        tag: el.dataset.tag || '',
+        excerpt: el.dataset.excerpt || '',
+      }));
+
+      // Simple fuzzy search without Fuse.js library (lighter)
+      function performSearch(query: string, category: string) {
+        const q = query.toLowerCase().trim();
+        let visible = 0;
+
+        docs.forEach(doc => {
+          const matchCategory = category === 'all' || doc.category === category;
+          const matchQuery = !q ||
+            doc.title.toLowerCase().includes(q) ||
+            doc.category.toLowerCase().includes(q) ||
+            doc.tag.toLowerCase().includes(q) ||
+            doc.excerpt.toLowerCase().includes(q);
+
+          if (matchCategory && matchQuery) {
+            doc.el.style.display = '';
+            visible++;
+          } else {
+            doc.el.style.display = 'none';
+          }
+        });
+
+        if (resultCount) {
+          resultCount.textContent = q
+            ? `找到 ${visible} 条结果"${query}"`
+            : `显示全部 ${visible} 篇文章`;
+        }
+
+        if (noResults) {
+          noResults.classList.toggle('hidden', visible > 0);
+        }
+      }
+
+      // Search input
+      let debounceTimer: ReturnType<typeof setTimeout>;
+      searchInput?.addEventListener('input', (e) => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          const activeFilter = document.querySelector('.filter-btn.active');
+          const category = activeFilter?.getAttribute('data-category') || 'all';
+          performSearch((e.target as HTMLInputElement).value, category);
+        }, 150);
+      });
+
+      // Category filters
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('active', 'bg-accent-cyan/10', 'text-accent-cyan', 'border-accent-cyan/20');
+            b.classList.add('bg-dark-700', 'text-gray-400', 'border-dark-600');
+          });
+          btn.classList.add('active', 'bg-accent-cyan/10', 'text-accent-cyan', 'border-accent-cyan/20');
+          btn.classList.remove('bg-dark-700', 'text-gray-400', 'border-dark-600');
+
+          const category = btn.getAttribute('data-category') || 'all';
+          performSearch(searchInput?.value || '', category);
+        });
+      });
+
+      // Keyboard shortcut
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+          e.preventDefault();
+          searchInput?.focus();
+        }
+      });
+    }
+
+    initSearch();
+  </script>
+</Layout>

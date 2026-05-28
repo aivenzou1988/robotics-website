@@ -1,22 +1,24 @@
 ---
+import { getBaseUrl } from '../utils/baseUrl';
+
 const footerLinks = {
   内容: [
-    { label: '学习笔记', href: '/learning' },
-    { label: '行业洞察', href: '/insights' },
-    { label: '行业动态', href: '/news' },
-    { label: '活动日历', href: '/events' },
+    { label: '学习笔记', href: getBaseUrl('/learning') },
+    { label: '行业洞察', href: getBaseUrl('/insights') },
+    { label: '行业动态', href: getBaseUrl('/news') },
+    { label: '活动日历', href: getBaseUrl('/events') },
   ],
   资源: [
-    { label: '开源项目', href: '/resources#projects' },
-    { label: '数据集', href: '/resources#datasets' },
-    { label: '仿真平台', href: '/resources#simulation' },
-    { label: '经典论文', href: '/resources#papers' },
+    { label: '开源项目', href: getBaseUrl('/resources#projects') },
+    { label: '数据集', href: getBaseUrl('/resources#datasets') },
+    { label: '仿真平台', href: getBaseUrl('/resources#simulation') },
+    { label: '经典论文', href: getBaseUrl('/resources#papers') },
   ],
   关于: [
-    { label: '关于本站', href: '/about' },
-    { label: '更新日志', href: '/changelog' },
-    { label: '订阅', href: '/subscribe' },
-    { label: '联系', href: '/contact' },
+    { label: '关于本站', href: getBaseUrl('/about') },
+    { label: '更新日志', href: getBaseUrl('/changelog') },
+    { label: '订阅', href: getBaseUrl('/subscribe') },
+    { label: '联系', href: getBaseUrl('/contact') },
   ],
 };
 ---
@@ -26,7 +28,7 @@ const footerLinks = {
     <div class="grid md:grid-cols-4 gap-8">
       <!-- Brand -->
       <div class="md:col-span-1">
-        <a href="/" class="flex items-center gap-2 mb-4">
+        <a href={getBaseUrl('/')} class="flex items-center gap-2 mb-4">
           <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-accent-cyan to-accent-blue flex items-center justify-center">
             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>

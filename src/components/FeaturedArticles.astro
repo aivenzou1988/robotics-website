@@ -1,4 +1,6 @@
 ---
+import { getBaseUrl } from '../utils/baseUrl';
+
 const articles = [
   {
     id: 1,
@@ -50,7 +52,7 @@ const others = articles.filter(a => !a.featured);
         <h2 class="text-3xl font-bold text-white mb-2">精选文章</h2>
         <p class="text-gray-400">深度内容，助你系统学习</p>
       </div>
-      <a href="/learning" class="hidden sm:flex items-center gap-1 text-accent-cyan hover:text-accent-blue transition-colors">
+      <a href={getBaseUrl('/learning')} class="hidden sm:flex items-center gap-1 text-accent-cyan hover:text-accent-blue transition-colors">
         全部文章
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -61,7 +63,7 @@ const others = articles.filter(a => !a.featured);
     <div class="grid lg:grid-cols-2 gap-6">
       <!-- Featured Article -->
       {featured && (
-        <a href={`/article/${featured.id}`} class="group relative glass-card overflow-hidden hover-lift lg:row-span-2">
+        <a href={getBaseUrl(`/article/${featured.id}`)} class="group relative glass-card overflow-hidden hover-lift lg:row-span-2">
           <div class="absolute inset-0 bg-gradient-to-br from-accent-cyan/20 to-accent-blue/20 opacity-0 group-hover:opacity-100 transition-opacity"/>
           <div class="relative p-8 h-full flex flex-col">
             <div class="flex items-center gap-2 mb-4">
@@ -92,7 +94,7 @@ const others = articles.filter(a => !a.featured);
       <!-- Other Articles -->
       <div class="flex flex-col gap-6">
         {others.map(article => (
-          <a href={`/article/${article.id}`} class="group glass-card p-6 hover-lift">
+          <a href={getBaseUrl(`/article/${article.id}`)} class="group glass-card p-6 hover-lift">
             <div class="flex items-center gap-2 mb-3">
               <span class="text-sm text-accent-blue font-medium">{article.category}</span>
             </div>

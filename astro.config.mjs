@@ -3,5 +3,7 @@ import tailwind from '@astrojs/tailwind';
 
 export default defineConfig({
   integrations: [tailwind()],
-  site: 'https://robotics-insights.com',
+  site: 'https://aiven.github.io',
+  base: '/robotics-website',
+  output: 'static',
 });
